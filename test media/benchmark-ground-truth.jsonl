@@ -1,0 +1,4 @@
+{"text":"What is 2 + 2? Reply with only the number.","expected":"4","category":"arithmetic"}
+{"text":"What is 3 + 4? Reply with only the number.","expected":"7","category":"arithmetic"}
+{"text":"What is the capital of France? Reply with the city only.","expected":"Paris","category":"geography"}
+{"text":"What is the capital of Italy? Reply with the city only.","expected":"Rome","category":"geography"}

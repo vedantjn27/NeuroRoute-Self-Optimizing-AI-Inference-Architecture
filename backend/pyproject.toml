@@ -1,0 +1,71 @@
+[project]
+name = "neuroroute-backend"
+version = "0.1.0"
+description = "Adaptive, traceable AI inference orchestration"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anyio>=4,<5",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "pydantic>=2.10,<3",
+    "pydantic-settings>=2.7,<3",
+    "httpx>=0.28,<1",
+    "pymongo>=4.11,<5",
+    "dnspython>=2.7,<3",
+    "sse-starlette>=2.2,<4",
+    "langgraph>=1,<2",
+    "langchain-core>=1,<2",
+    "numpy>=2,<3",
+    "tenacity>=9,<10",
+    "structlog>=25,<27",
+    "pyyaml>=6,<7",
+    "python-multipart>=0.0.20,<1",
+    "pypdf>=6,<7",
+    "python-docx>=1.1,<2",
+    "trafilatura>=2,<3",
+    "sympy>=1.13,<2",
+    "pillow>=11,<13",
+    "reportlab>=4,<5",
+    "openpyxl>=3.1,<4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "pytest-asyncio>=1,<2",
+    "respx>=0.22,<1",
+    "ruff>=0.11,<1",
+    "mypy>=1.15,<2",
+    "types-pyyaml>=6,<7",
+    "types-openpyxl>=3.1.5.20261204",
+    "types-reportlab>=5.1.0.20261204",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+strict = true
+files = ["app", "scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: requires an explicitly configured isolated MongoDB test database",
+    "live: makes real provider calls and consumes quota; opt in explicitly",
+]

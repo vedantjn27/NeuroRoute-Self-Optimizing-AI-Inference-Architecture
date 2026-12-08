@@ -1,0 +1,126 @@
+NeuroRoute project structure
+============================
+This map describes maintained source files and essential assets. Generated, ignored
+directories such as backend/.venv, frontend/node_modules, frontend/dist, caches, and
+local .env files are described at the bottom and omitted from the main tree.
+
+NeuroRoute Self Optimizing AI Inference Architecture/
+|-- .github/                           CI and repository automation
+|-- .gitattributes
+|-- .gitignore                         Local secrets, environments, caches, build output
+|-- .python-version                    Python version hint
+|-- README.md                          Project overview, visuals, feature map
+|-- SETUP_GUIDE.md                     Complete local setup and maintenance workflow
+|-- PROJECT_MANUAL_TESTING_GUIDE.md   Click-by-click feature review
+|-- ARCHITECTURE_DIAGRAM.md            Architecture and request-flow explanation
+|-- FOLDER_STRUCTURE.txt               This directory map
+|-- requirements.txt                   Exact copy of backend/requirements.txt
+|-- render.yaml                        Backend hosting blueprint
+|
+|-- backend/                           Python 3.12 FastAPI service
+|   |-- .env.example                    Commented non-secret environment template
+|   |-- .python-version
+|   |-- pyproject.toml                  Python package and tool configuration
+|   |-- uv.lock                         Locked dependency graph
+|   |-- requirements.txt                Version-pinned production export
+|   |-- requirements-dev.txt            Version-pinned development export
+|   |-- README.md                       Backend commands and feature index
+|   |
+|   |-- app/
+|   |   |-- main.py                     FastAPI app, routers, lifespan workers
+|   |   |-- config.py                   Bootstrap settings and env validation
+|   |   |-- services.py                 Process-scoped clients, repositories, runtime
+|   |   |
+|   |   |-- api/                        HTTP endpoints and middleware
+|   |   |   |-- routes_auth.py           Signup, login, session management
+|   |   |   |-- routes_infer.py          Inference and streaming
+|   |   |   |-- routes_orchestration.py  Dry-run planning and graph-related API
+|   |   |   |-- routes_traces.py         History, replay, comparisons
+|   |   |   |-- routes_kb.py             Document upload, list, search, delete
+|   |   |   |-- routes_jobs.py           Durable job status
+|   |   |   |-- routes_analytics.py      Recorded metrics and trends
+|   |   |   |-- routes_benchmark.py      Benchmark runs and results
+|   |   |   |-- routes_reports.py        Review snapshot, PDF, Excel
+|   |   |   |-- routes_providers.py      Provider/model status
+|   |   |   |-- routes_admin.py          Administrator settings and controls
+|   |   |   |-- routes_feedback.py       Outcome feedback
+|   |   |   |-- routes_tools.py          Bounded tool endpoints
+|   |   |   |-- routes_compat.py         Supported compatibility endpoint
+|   |   |   |-- routes_health.py         /health and /ready
+|   |   |   `-- deps.py, errors.py, middleware.py
+|   |   |
+|   |   |-- core/                       Planning, routing, execution, budgets
+|   |   |   |-- nodes/                   Request graph node implementations
+|   |   |   |-- planner.py, plan_preview.py, plan_schema.py
+|   |   |   |-- executor.py, orchestration.py, inference.py
+|   |   |   |-- route_decision.py, policy.py, estimator.py
+|   |   |   |-- realtime_direct.py       Configured direct text path
+|   |   |   |-- confidence.py, escalation.py, shadow.py
+|   |   |   `-- analytics.py, telemetry.py, cache.py, budget.py, ...
+|   |   |
+|   |   |-- providers/                  Groq, Gemini, Mistral, OpenRouter adapters
+|   |   |   |-- registry.py             Discovery and eligibility
+|   |   |   |-- circuit_breaker.py      Provider failure state
+|   |   |   `-- base.py, config.py, groq.py, gemini.py, ...
+|   |   |
+|   |   |-- db/                         MongoDB client, indexes, data models, repositories
+|   |   |   |-- client.py, indexes.py, models.py
+|   |   |   `-- repo_*.py               Accounts, traces, KB, jobs, analytics, etc.
+|   |   |
+|   |   |-- rag/                        Ingestion, chunking, hybrid retrieval, grounding
+|   |   |-- tools/                      Calculator, SymPy, web, URL, Wikipedia
+|   |   |-- eval/                       Benchmarks and calibration
+|   |   |-- jobs/                       Durable knowledge ingestion worker
+|   |   |-- reports/                    Review snapshot and PDF/XLSX export
+|   |   `-- utils/                      Logging, security, IDs, time
+|   |
+|   |-- config/                         Seeded versioned settings, reference prices
+|   |   |-- defaults.yaml
+|   |   `-- reference_prices.yaml
+|   |-- docs/                           Backend feature and deployment documentation
+|   |   |-- ENVIRONMENT.md, DEPLOYMENT.md, KNOWLEDGE_BASE.md
+|   |   |-- ORCHESTRATION.md, TOOLS_AND_MEDIA.md, CONFIDENCE.md
+|   |   |-- LEARNING.md, SHADOW_AND_ANALYTICS.md
+|   |   `-- other implementation and audit guides
+|   |-- scripts/                        Bootstrap, checks, live verification helpers
+|   `-- tests/                          Backend automated tests
+|
+|-- frontend/                          Separate React / TypeScript / Vite application
+|   |-- .env.example                    Public frontend config and local API proxy target
+|   |-- package.json                    npm scripts and package declarations
+|   |-- package-lock.json               Locked frontend dependency graph
+|   |-- vite.config.ts                  Vite plugins and /api development proxy
+|   |-- index.html, tsconfig*.json, eslint.config.js, components.json
+|   |-- README.md, PHASES.md
+|   |
+|   |-- src/
+|   |   |-- main.tsx                    Browser routes and account gate
+|   |   |-- pages/                      Landing, auth, overview, playground,
+|   |   |                               traces, analytics, reports, knowledge,
+|   |   |                               benchmarks, providers, administration
+|   |   |-- components/                 Shell, landing, graphs, answers, UI controls
+|   |   |   |-- landing/                 Scroll experience and 3D scene
+|   |   |   `-- ui/                      Shared primitives
+|   |   |-- lib/                        Typed API clients, sessions, feature data
+|   |   `-- *.css                       Shared and feature styles
+|   |
+|   |-- public/media/                   Browser-ready images, videos, GLB models,
+|   |                                  architecture-diagram.png, readme-neural-routing.webp,
+|   |                                  readme-workflow.png, readme-workflow.gif
+|   |-- media/                          Supplied source assets and manifest
+|   `-- scripts/                        Asset preparation utilities, including
+|                                      architecture and README workflow renderers
+|
+`-- test media/                        Manual review fixtures; keep in repository
+    |-- README.md
+    |-- knowledge-source.txt, .pdf, .docx
+    |-- image-three-objects.png, .jpg, .webp
+    |-- spoken-codename.wav
+    |-- benchmark-ground-truth.jsonl, benchmark-invalid.jsonl
+    |-- untrusted-source.txt
+    `-- =spreadsheet-formula.txt
+
+Local-only paths: backend/.env and frontend/.env hold machine-specific configuration;
+backend/.venv contains Python packages; frontend/node_modules contains npm packages;
+frontend/dist is build output. These paths are ignored by .gitignore and must not be
+used as the application's persistent data store. MongoDB Atlas stores runtime state.

@@ -1,0 +1,44 @@
+{
+  "status": "phase 1 prepared; frontend integration pending later phases",
+  "sourceDirectory": "frontend/media",
+  "webDirectory": "frontend/public/media",
+  "artwork": [
+    {"source": "neural-crystal-cluster.png", "original": "Screenshot 2026-12-05 170849.png", "web": "neural-crystal-cluster.webp", "plannedUse": "multimodal feature artwork"},
+    {"source": "neural-routing-hub.png", "original": "Screenshot 2026-12-05 170902.png", "web": "neural-routing-hub.webp", "plannedUse": "routing explanation artwork"},
+    {"source": "inference-observatory.png", "original": "Screenshot 2026-12-05 170920.png", "web": "inference-observatory.webp", "plannedUse": "observability feature artwork, illustrative only"},
+    {"source": "crystal-inference-engine.png", "original": "Screenshot 2026-12-05 170931.png", "web": "crystal-inference-engine.webp", "plannedUse": "engine feature artwork"},
+    {"source": "neural-signal-distribution.png", "original": "Screenshot 2026-12-05 170944.png", "web": "neural-signal-distribution.webp", "plannedUse": "provider routing feature artwork"},
+    {"source": "violet-signal-waves.png", "original": "Screenshot 2026-12-05 171016.png", "web": "violet-signal-waves.webp", "plannedUse": "footer atmosphere and static fallback background"}
+  ],
+  "video": {
+    "source": "neural-signal-flow.mp4",
+    "original": "gemini_generated_video_1951091e.mp4",
+    "web": "neural-signal-flow-muted.mp4",
+    "poster": "neural-signal-flow-poster.webp",
+    "plannedUse": "muted hero backdrop; poster for reduced motion and mobile",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "durationSeconds": 9.2,
+    "hasAudio": false,
+    "loopCrossfadeSeconds": 0.8
+  },
+  "model": {
+    "source": "neural-network-core-source.glb",
+    "original": "alien_neuron_network_core.glb",
+    "desktop": "neural-core.glb",
+    "mobile": "neural-core-mobile.glb",
+    "poster": "neural-core-poster.webp",
+    "mobilePoster": "neural-core-poster-mobile.webp",
+    "plannedUse": "scroll-driven interactive 3D centerpiece",
+    "sourceMeshes": 7,
+    "webMeshes": 6,
+    "builtInAnimations": 0,
+    "recolor": "violet, cyan, and magenta PBR materials",
+    "author": "3dhdscan",
+    "sourceUrl": "https://sketchfab.com/3d-models/alien-neuron-network-core-9b1af8411cf94819af3c60fef1ab6c36",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attributionNote": "Credit original author and indicate that NeuroRoute recolored, normalized, and reduced the model."
+  }
+}

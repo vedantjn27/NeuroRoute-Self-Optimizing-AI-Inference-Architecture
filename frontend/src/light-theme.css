@@ -1,0 +1,58 @@
+/* Console-only light palette. The cinematic landing remains dark. */
+.app-layout.theme-light {
+  color-scheme: light;
+  --background: #f5f2fb;
+  --surface: #fff;
+  --surface-raised: #f4effb;
+  --surface-soft: #eee7f8;
+  --border: #d8cde7;
+  --text: #211a35;
+  --muted: #5a526d;
+  --violet: #5c35a5;
+  --violet-bright: #6c39b6;
+  --cyan: #146d80;
+  --success: #176b4f;
+  --danger: #9b2445;
+  background: #f5f2fb;
+  color: var(--text);
+}
+.theme-light .app-sidebar, .theme-light .app-header { background: #fff; border-color: var(--border); }
+.theme-light .app-header-title, .theme-light .sidebar-caption, .theme-light .sidebar-link, .theme-light .session-label, .theme-light .page-intro p { color: var(--muted); }
+.theme-light .sidebar-link:hover, .theme-light .sidebar-link-active { background: #ede4fa; color: #44247d; }
+.theme-light .overview-feature, .theme-light .connect-card { background: #fff; border-color: var(--border); color: var(--text); }
+.theme-light .overview-feature { background: radial-gradient(circle at 80% 50%, #e9ddfa, #fff 60%); }
+.theme-light .overview-feature p, .theme-light .connect-description, .theme-light .security-note, .theme-light .connected-panel p { color: var(--muted); }
+.theme-light .nr-input, .theme-light :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not([type="file"]), .theme-light .play-select { background: #fff; color: var(--text); border-color: #bdaed0; }
+.theme-light :is(input, textarea)::placeholder { color: #675e77; }
+.theme-light select option { background: #fff; color: var(--text); }
+.theme-light .nr-button-secondary { background: #ede5f8; color: #34214c; }
+.theme-light .nr-button-ghost { color: var(--muted); }
+.theme-light .nr-button-ghost:hover { color: var(--text); background: #eee7f8; }
+.theme-light :is(.play-page, .play-connect-gate, .trace-page, .trace-gate, .analytics-page, .analytics-gate, .kb-page, .kb-gate, .bench-page, .bench-gate, .provider-page, .provider-gate, .admin-page, .admin-gate) { color: var(--text); }
+.theme-light :is(.play-page-heading, .play-composer, .play-output-card, .play-empty-state, .play-connect-gate, .trace-panel, .trace-gate, .analytics-panel, .analytics-gate, .kb-panel, .kb-gate, .bench-panel, .bench-gate, .provider-panel, .provider-gate, .admin-panel, .admin-gate) { background: #fff; border-color: var(--border); box-shadow: 0 8px 30px #30195410; }
+.theme-light :is(.play-page-heading, .play-connect-gate) { background: linear-gradient(110deg, #eee5fa, #fff 72%); }
+.theme-light :is(.play-kind-tabs, .play-kind-tabs button.is-active, .play-plan-list li, .play-plan-estimate, .play-running-note, .play-answer, .play-empty-answer, .play-file-preview, .play-doc-options label, .play-feedback button, .play-evidence, .trace-list-items button, .trace-compare-metrics span, .trace-compare-answer, .trace-graph-scroll, .trace-graph-node, .trace-node-inspector, .trace-node-attempts > div, .trace-events li, .trace-compare-card, .analytics-mini-stats > span, .analytics-savings-list > div, .analytics-pathways > div, .kb-job, .kb-doc, .kb-results article, .bench-inline-item, .bench-mode-list label, .bench-runs button, .bench-pairs > div, .bench-item-results article, .provider-health-grid article, .provider-detail-grid span, .provider-model-list button, .provider-model-detail, .admin-stat-grid > span, .admin-maintenance-grid > div, .admin-capabilities label, .admin-created-key code) { background: #f4effb; border-color: var(--border); color: var(--text); }
+.theme-light :is(.play-kind-tabs button:hover, .trace-list-items button.is-active, .bench-source-tabs button.is-active, .provider-model-list button:hover) { background: #e5d7f7; color: #2c1847; }
+.theme-light :is(.play-field label, .play-plan-node, .play-answer, .play-file-preview strong, .play-doc-options label, .play-evidence summary, .play-live-graph h3, .trace-panel h2, .trace-panel h3, .trace-graph-node, .trace-node-inspector, .analytics-panel h2, .kb-panel h2, .bench-panel h2, .provider-panel h2, .admin-panel h2) { color: var(--text); }
+.theme-light :is(.play-helper, .play-subtle, .play-note, .play-page-heading p, .trace-muted, .trace-heading p, .analytics-heading p, .analytics-panel > p, .kb-heading p, .bench-heading p, .bench-panel > p, .provider-heading p, .provider-panel p, .admin-heading p, .admin-panel p) { color: var(--muted); }
+.theme-light :is(.analytics-table-wrap th, .admin-panel pre, .trace-raw-json pre, .play-evidence pre) { background: #eee6f8; color: var(--text); }
+.theme-light :is(.play-policy-group, .play-provider-options > div, .play-feedback-comment textarea) { background: #f4effb; border-color: var(--border); color: var(--text); }
+.theme-light :is(.play-state-pill, .trace-status, .bench-status, .provider-pill, .kb-status) { color: #211a35; }
+.theme-light .app-content a:not(.nr-button):hover { color: #6539ad; }
+.theme-light .app-content :is(h1, h2, h3, h4, p, span, strong, small, label, li, dt, dd, summary, code, time, pre, button):not(.nr-button) { color: #211a35 !important; }
+.theme-light .app-content .nr-button-primary, .theme-light .app-content .nr-button-primary * { color: #fff !important; }
+.theme-light .app-content :is(.admin-danger, .kb-delete-button), .theme-light .app-content :is(.admin-danger, .kb-delete-button) * { color: #fff !important; }
+.theme-light :is(.play-error-banner, .play-alert, .kb-error, .bench-error, .admin-error, .trace-error) { background: #fff0f2; color: #83233d; border-color: #dd9aaa; }
+.theme-light :is(.play-feedback button[aria-pressed="true"], .trace-status.is-cached, .bench-status.is-judged, .provider-pill.is-good, .kb-status.is-ready) { background: #d9f1e7; color: #13563f !important; }
+.theme-light :is(.trace-status.is-failed, .provider-pill.is-bad, .kb-status.is-failed) { background: #fae1e7; color: #842641 !important; }
+.theme-light :is(.trace-status.is-running, .bench-status.is-queued, .kb-status.is-queued) { background: #fff0d1; color: #6a4912 !important; }
+.theme-light .play-kind-tabs button.is-active { color: #2c1847 !important; }
+.theme-light :is(.play-routing-summary > div, .play-routing-candidates li) { background: #f4effb; border-color: var(--border); color: var(--text); }
+.theme-light .play-routing-candidates li > span { background: #d8c3f0; color: var(--text); }
+.theme-light .formatted-answer pre { background: #eee6f8; color: var(--text); }
+.theme-light .formatted-answer .answer-table-scroll { border-color: var(--border); }
+.theme-light .formatted-answer th { background: #eee6f8; color: var(--text); }
+.theme-light .formatted-answer th, .theme-light .formatted-answer td { border-color: var(--border); }
+.theme-light .analytics-pathways > div { background: #f4effb; border-color: var(--border); }
+.theme-light .analytics-pathway-step { background: #e9def4; border-color: #c3abd9; color: var(--text); }
+.theme-light .analytics-pathway-step:first-child, .theme-light .analytics-pathway-step:last-child { background: #dceef0; border-color: #8abcc4; }

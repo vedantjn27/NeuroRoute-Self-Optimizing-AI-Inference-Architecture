@@ -1,0 +1,4 @@
+NeuroRoute spreadsheet export safety fixture
+
+This document has a filename beginning with an equals sign.
+The report's Excel Knowledge sheet must store its name as literal text, not a formula.

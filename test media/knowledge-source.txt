@@ -1,0 +1,8 @@
+NeuroRoute manual review source (TXT)
+
+Project codename: ORBIT-742.
+The support window is Tuesday from 09:00 to 11:00 UTC.
+The escalation contact is the Platform Operations team.
+The service tier is Aurora.
+
+These statements are fixture facts for retrieval and cited-answer checks.

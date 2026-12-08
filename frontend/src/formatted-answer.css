@@ -1,0 +1,16 @@
+.formatted-answer { display: grid; gap: 0.7em; min-width: 0; line-height: 1.6; overflow-wrap: anywhere; }
+.formatted-answer p, .formatted-answer ul, .formatted-answer ol { margin: 0; }
+.formatted-answer ul, .formatted-answer ol { padding-left: 1.45em; }
+.formatted-answer li + li { margin-top: 0.35em; }
+.formatted-answer h1, .formatted-answer h2, .formatted-answer h3, .formatted-answer h4 { margin: .35em 0 .15em; line-height: 1.3; }
+.formatted-answer blockquote { margin: 0; padding-left: 1em; border-left: 3px solid #a985dc; }
+.formatted-answer code { overflow-wrap: anywhere; }
+.formatted-answer pre { max-width: 100%; overflow-x: auto; padding: 12px; border-radius: 8px; background: #130d20; }
+.formatted-answer .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; margin: .5em 0; }
+.formatted-answer .katex { font-size: 1.04em; }
+.formatted-answer .answer-table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid #6b5284; border-radius: 10px; }
+.formatted-answer table { width: 100%; min-width: 640px; border-collapse: collapse; table-layout: auto; }
+.formatted-answer th, .formatted-answer td { padding: 10px 12px; border-bottom: 1px solid #614a79; vertical-align: top; text-align: left; overflow-wrap: normal; word-break: normal; }
+.formatted-answer th { background: #2e1e43; }
+.formatted-answer tr:last-child td { border-bottom: 0; }
+.formatted-answer th + th, .formatted-answer td + td { border-left: 1px solid #614a79; }
