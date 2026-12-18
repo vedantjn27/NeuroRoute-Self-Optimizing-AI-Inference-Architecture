@@ -41,7 +41,7 @@ A **route preview** builds the planned graph without calling a model. An actual 
 
 | Capability | What NeuroRoute implements |
 | --- | --- |
-| **Adaptive model routing** | Eco, Balanced, Accuracy, and Realtime modes; live model discovery; provider allow/deny rules; model eligibility, quota and budget checks; mode-weighted ranking; OpenRouter free-model fallback after primary providers fail. |
+| **Adaptive model routing** | Eco, Balanced, Accuracy, and Realtime modes; live model discovery; provider allow/deny rules; model eligibility, quota and budget checks; Groq-first eligible generation by default with mode-weighted ranking; OpenRouter free-model fallback after primary providers fail. |
 | **Request-built execution graphs** | LangGraph plans for generation and conditional stages, bounded retries and deadlines, streaming events, cancellation, graph visualization, and recorded plan versions. |
 | **Text, image, and audio** | JSON and multipart inference; image description, speech transcription, browser microphone input, and modality-aware generation using eligible provider capabilities. |
 | **Knowledge-grounded answers** | Tenant-owned TXT/PDF/DOCX ingestion, durable jobs, Atlas Vector Search plus MongoDB keyword search, reciprocal-rank fusion, optional document scoping, source citations, and prompt-injection screening for retrieved content. |
