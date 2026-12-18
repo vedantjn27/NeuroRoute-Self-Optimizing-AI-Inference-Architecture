@@ -90,7 +90,7 @@ def test_preview_orders_openrouter_after_primary_models(client):
     providers = [candidate["provider"] for candidate in candidates]
     assert "openrouter" in providers
     assert providers[-1] == "openrouter"
-    assert providers[0] != "openrouter"
+    assert providers[0] == "groq"
 
 
 def test_preview_abstains_when_only_openrouter_is_eligible(client):
@@ -191,7 +191,9 @@ def test_small_output_budget_does_not_split_many_parts():
 
 
 def test_ranking_uses_measured_output_length_only_after_enough_calls():
-    settings = orchestration_defaults()
+    settings = orchestration_defaults().model_copy(
+        update={"preferred_primary_provider": None}
+    )
     registry = Mock()
     registry.models = {
         ("groq", "short-output"): {
@@ -231,6 +233,32 @@ def test_ranking_uses_measured_output_length_only_after_enough_calls():
     assert "output_limit_cost_prior" in ranked[1].reasons
 
 
+def test_automatic_ranking_prefers_eligible_groq_before_other_providers():
+    settings = orchestration_defaults()
+    registry = Mock()
+    registry.models = {
+        ("gemini", "fast-model"): {},
+        ("groq", "preferred-model"): {},
+    }
+    registry.eligible.return_value = True
+    registry.state_key.side_effect = lambda provider, model: provider + "|" + model
+    registry.expected_generation_latency.side_effect = (
+        lambda provider, *_: (1000 if provider == "groq" else 100, True)
+    )
+    registry.expected_output_tokens.return_value = (50, True)
+    registry.stats = {}
+    policy = RequestPolicy(mode="balanced", max_tokens=128).resolve(settings)
+
+    ranked = rank_candidates(registry, policy, settings, input_text="Explain routing.")
+    assert ranked[0].provider == "groq"
+
+    gemini_only = RequestPolicy(
+        mode="balanced", max_tokens=128, allow_providers=["gemini"]
+    ).resolve(settings)
+    ranked = rank_candidates(registry, gemini_only, settings, input_text="Explain routing.")
+    assert [candidate.provider for candidate in ranked] == ["gemini"]
+
+
 @pytest.mark.parametrize(
     "policy,reason",
     [
@@ -265,6 +293,7 @@ def test_automatic_fallback_is_traced_and_unknown_usage_not_hidden(client):
     assert data["provider"] == "gemini"
     assert data["totals"]["tokens_in"] is None
     saved = services.traces.complete.call_args.args[0]
+    assert [node["provider"] for node in saved["nodes"][:2]] == ["groq", "gemini"]
     assert [n["status"] for n in saved["nodes"]] == ["failed", "ok"]
     assert "fallback" in [call.args[0]["type"] for call in services.events.append.call_args_list]
 

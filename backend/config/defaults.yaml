@@ -61,6 +61,7 @@ settings:
     max_attempts: 3
     retry_backoff_ms: 100
     max_candidates_per_node: 12
+    preferred_primary_provider: groq
     node_timeout_ms: 15000
     cold_latency_ms: 5000
     cold_input_characters_per_token: 4

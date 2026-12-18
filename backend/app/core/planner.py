@@ -94,7 +94,15 @@ def rank_candidates(
             )
         )
     ranked = sorted(
-        result, key=lambda c: (c.provider == "openrouter", c.score, c.provider, c.model_id)
+        result,
+        key=lambda c: (
+            c.provider == "openrouter",
+            c.provider != settings.preferred_primary_provider
+            if settings.preferred_primary_provider else False,
+            c.score,
+            c.provider,
+            c.model_id,
+        ),
     )
     first, remaining = [], []
     seen: set[str] = set()

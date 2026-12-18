@@ -215,6 +215,8 @@ class Bandit:
                 scored,
                 key=lambda item: (
                     item[0].provider == "openrouter",
+                    item[0].provider != settings.preferred_primary_provider
+                    if settings.preferred_primary_provider else False,
                     -item[1],
                     item[0].score,
                 ),

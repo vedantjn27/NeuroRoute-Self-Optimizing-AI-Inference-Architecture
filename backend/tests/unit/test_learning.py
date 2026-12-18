@@ -197,8 +197,14 @@ def test_discounted_linucb_replaces_delayed_reward_without_duplicate_pull():
     assert ucb(after, np.ones(FEATURES), settings) > ucb(before, np.ones(FEATURES), settings)
 
 
-def test_bandit_learned_ranking_is_tenant_scoped():
-    settings = orchestration_defaults()
+@pytest.mark.parametrize(
+    ("preferred_provider", "expected_model"),
+    [(None, "second"), ("groq", "first")],
+)
+def test_bandit_learned_ranking_is_tenant_scoped(preferred_provider, expected_model):
+    settings = orchestration_defaults().model_copy(
+        update={"preferred_primary_provider": preferred_provider}
+    )
     policy = RequestPolicy(max_tokens=64).resolve(settings)
     features = estimate("Explain routing", settings)
     registry = Mock()
@@ -244,7 +250,7 @@ def test_bandit_learned_ranking_is_tenant_scoped():
         "b": np.ones(FEATURES).tolist(),
     }
     bandit.rank_plan(plan, "tenant-a", features, policy, settings, registry, None)
-    assert plan.nodes[0].candidates[0].model_id == "second"
+    assert plan.nodes[0].candidates[0].model_id == expected_model
     assert arm_id("tenant-a", "gemini", "second", "generate", 64, None) != arm_id(
         "tenant-b", "gemini", "second", "generate", 64, None
     )

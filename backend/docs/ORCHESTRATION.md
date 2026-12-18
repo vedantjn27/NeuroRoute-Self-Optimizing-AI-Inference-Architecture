@@ -67,6 +67,11 @@ sourced price, measured latency and observed request failures using configurable
 weights. Cold models use labelled latency priors; unknown price/reliability get conservative
 penalties. This is not a learned bandit. In accuracy mode, transport reliability is only a
 proxy: it is not evidence of answer correctness. Family/quality evaluation arrives later.
+For automatic generation, `preferred_primary_provider` defaults to `groq`: the first
+eligible Groq model is attempted before other providers, while mode weights rank models
+within that provider. An explicit model choice or provider allow/deny policy still takes
+precedence. If Groq has no eligible model, another eligible primary provider can lead.
+The learned ranker preserves this provider preference when it reorders candidates.
 
 The planner builds a direct generation graph, an abstention graph, or parallel independent
 generation branches joined by a fusion node. The multipart graph requires schema-validated

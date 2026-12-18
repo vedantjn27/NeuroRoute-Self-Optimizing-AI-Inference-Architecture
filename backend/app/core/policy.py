@@ -37,6 +37,7 @@ class OrchestrationSettings(StrictModel):
     max_attempts: int = Field(ge=1, le=10)
     retry_backoff_ms: int = Field(ge=0, le=10000)
     max_candidates_per_node: int = Field(ge=1, le=64)
+    preferred_primary_provider: str | None = Field(default="groq", min_length=1)
     node_timeout_ms: int = Field(gt=0)
     cold_latency_ms: float = Field(gt=0)
     cold_input_characters_per_token: float = Field(gt=0)
