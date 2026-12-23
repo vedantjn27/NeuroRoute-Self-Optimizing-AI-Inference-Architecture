@@ -194,7 +194,7 @@ npm run build
 
 `npm run build` writes static assets to `frontend/dist`, which is ignored by Git.
 
-For separate hosting, put backend secrets in the host's secret store, configure Atlas Network Access for that host's actual outbound network, and check public `/health` and `/ready`. Set `VITE_API_BASE_URL` to the public HTTPS backend origin **before** building the frontend; Vite embeds it in browser code. Configure the static host to serve `index.html` for unknown frontend routes such as `/app/playground`. Review CORS, provider quotas, and hosting limits before promising availability. The backend has a [deployment guide](backend/docs/DEPLOYMENT.md) and [Render blueprint](render.yaml); building does not deploy either service.
+For separate hosting, put backend secrets in the host's secret store, configure Atlas Network Access for that host's actual outbound network, and check public `/health` and `/ready`. Local Vite development uses `frontend/.env` and its `/api` proxy to the local backend. A production build uses the public Render origin in `frontend/.env.production`; Vite embeds `VITE_API_BASE_URL` in browser code. On Vercel, set **Root Directory** to `frontend`; `frontend/vercel.json` serves `index.html` for frontend routes such as `/app/playground`. An existing Vercel `VITE_API_BASE_URL` setting overrides the file and must point to the desired backend before rebuilding. Review CORS, provider quotas, and hosting limits before promising availability. The backend has a [deployment guide](backend/docs/DEPLOYMENT.md) and [Render blueprint](render.yaml); building does not deploy either service.
 
 ## 9. Dependency and configuration maintenance
 

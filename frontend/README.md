@@ -8,7 +8,7 @@ React, TypeScript, Vite, Tailwind CSS, and local shadcn-style UI components. Rea
 2. Run the backend separately from `backend/`.
 3. Run `npm install` and `npm run dev` from `frontend/`.
 
-Vite proxies `/api/*` to the backend in development. For a separately hosted production frontend, set `VITE_API_BASE_URL` to the backend origin at build time. The backend currently allows cross-origin Bearer requests. A same-origin reverse proxy can also expose the backend at `/api`.
+Vite proxies `/api/*` to the local backend in development. Production builds load the public Render API origin from `.env.production`, so the Vercel frontend calls the deployed backend. `VITE_API_BASE_URL` can be overridden in Vercel project settings before a new build. The backend currently allows cross-origin Bearer requests.
 
 Sign up or sign in to access the dashboard. The browser retains the revocable account session in tab-scoped session storage and validates it with `/v1/auth/me` on refresh. The Connection screen accepts an **administrator API key** only for system controls, verifies it with `/v1/admin/runtime`, and holds it in React memory until refresh. Never put backend provider secrets or credentials in `VITE_` variables. Dashboard health cards read `/health` and `/ready`.
 
@@ -28,8 +28,12 @@ Run `npm run build`; the static output is `dist/`. Host that directory on a stat
 web server and configure unknown application paths such as `/app/playground` to
 serve `index.html`, so direct links and refreshes reach React Router. Set
 `VITE_API_BASE_URL` to the public backend origin when the services are hosted
-separately, then rebuild: Vite embeds this public setting at build time. The
-backend must be reachable over HTTPS from the browser for an HTTPS frontend.
+separately, then rebuild: Vite embeds this public setting at build time. For the
+current Render deployment, `.env.production` already sets that origin. On Vercel,
+set the project **Root Directory** to `frontend`; its `vercel.json` serves
+`index.html` for React Router paths. If Vercel already has a `VITE_API_BASE_URL`
+environment variable, set it to the Render origin or remove it before rebuilding.
+The backend must be reachable over HTTPS from the browser for an HTTPS frontend.
 Keep all provider, database, Langfuse, admin, and user API keys out of frontend
 build variables. No deployment is performed by the frontend build.
 

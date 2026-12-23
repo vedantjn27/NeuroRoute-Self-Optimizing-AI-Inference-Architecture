@@ -87,9 +87,11 @@ NeuroRoute Self Optimizing AI Inference Architecture/
 |
 |-- frontend/                          Separate React / TypeScript / Vite application
 |   |-- .env.example                    Public frontend config and local API proxy target
+|   |-- .env.production                 Public Render API origin for production builds
 |   |-- package.json                    npm scripts and package declarations
 |   |-- package-lock.json               Locked frontend dependency graph
 |   |-- vite.config.ts                  Vite plugins and /api development proxy
+|   |-- vercel.json                     React Router fallback on Vercel
 |   |-- index.html, tsconfig*.json, eslint.config.js, components.json
 |   |-- README.md, PHASES.md
 |   |
